@@ -29,3 +29,59 @@ To clone Mail-GO, simply "cd" into an empty directory and _one_ of the following
 
 Now that you have your Mail-GO version pulled (assuming you've selected the Disconnect24 version.), you are now ready to configure it.
 
+### Step Two: Configuring Mail-GO.
+Mail-GO's source should be flexible enough to safely edit and rebuild to your heart's content.
+The first configuration you should look at is `docker-compose.yml` and then look inside the config folder.
+* The example docker-compose YAML file.
+```yml
+version: "3"
+
+services:
+  database:
+    image: disconnect24/docker-alpine-mariadb
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "true"
+      MYSQL_USER: rc24
+      MYSQL_PASSWORD: changeme
+    ports:
+      # Container 80 -> Host 8080
+      - "3306:3306"
+    volumes:
+      - mail_data:/var/lib/mysql
+      - ./schema/:/docker-entrypoint-initdb.d/:ro
+  mail:
+    build: .
+    volumes:
+      - ./config:/go/src/github.com/Disconnect24/Mail-Go/config
+    ports:
+      # Container 80 -> Host 8080
+      - "8080:80"
+    # We must wait for the DB to import/etc before starting ourselves.
+    depends_on:
+      - "database"
+    restart: on-failure
+volumes:
+  mail_data:
+```
+> To setup the docker-compose file, simply change MYSQL_PASSWORD section to a password of your choice.
+
+After that, you'll now look at creating your config.json, simply "cd" into the config/ and `cp config.json.example config.json` and then `sudo nano config.json`.
+* The example config.json.
+~~~~json
+{
+  "Port": 3306,
+  "Host": "database",
+  "Username": "rc24",
+  "Password": "changeme",
+  "DBName": "WC24Mail",
+  "Interval": 10,
+  "BindTo": ":80",
+  "SendGridKey": "changeme",
+  "SendGridDomain": "changeme.xyz",
+  "Debug": true,
+  "PatchBaseDomain": "http://mail.changeme.xyz"
+}
+~~~~
+> You should change PatchBaseDomain, SendGridKey, SendGridDomain and Host. Set the Password to the same one as the password you defined in docker-compose.yml. All other settings are either hardcoded or optional and changing them isn't necessary.
+
+These are the only necessary configurations you need to change for Mail-GO.
