@@ -1,7 +1,7 @@
 # Getting Started with Mail-GO
 You will find that setting up Mail-GO will be quite easy, as long as you know how to use bash/shell and Docker.
 
-## Part 1: Preparing your Server and Configurations.
+## Installing Mail-GO.
 Before you can pull Mail-GO into your VPS, you will need to make sure you have the correct software installed.
 
 ### Prerequisites
@@ -85,3 +85,21 @@ After that, you'll now look at creating your config.json, simply "cd" into the c
 > You should change PatchBaseDomain, SendGridKey, SendGridDomain and Host. Set the Password to the same one as the password you defined in docker-compose.yml. All other settings are either hardcoded or optional and changing them isn't necessary.
 
 These are the only necessary configurations you need to change for Mail-GO.
+
+### Step Three: Starting Mail-GO for the first time.
+To start Mail-GO, simply go to the main directory of your installation and run one of the following commands:
+
+
+`sudo docker-compose up --build`
+> If you are starting Mail-GO for the first time, you should run this command so you can watch how Mail-GO starts up. This will allow you to easily debug and diagnose errors the program may run into.
+
+* Rebuild tag: `--build` (`sudo docker-compose up --build`)
+* Run Detached tag: `-d` (`sudo docker-compose up -d` or `sudo docker-compose up -d --build`)
+* Remove Mail-Go Docker image: (`sudo docker-compose down`)
+> Remove Image is good if you want to completely rebuild Mail-GO, otherwise, using the --build tag works best.
+
+***
+Mail-GO should now be running and the built-in Mail Patcher can be ran by going to mail.[yourdomain].xyz.
+
+![If you can see this image, Mail-GO is working.](https://cdn.pbrd.co/images/Hzeuy5P.png)
+> If you can see this on your domain, that means Mail-GO is working so congratulations!
