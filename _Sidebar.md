@@ -1,8 +1,5 @@
 ### Latest Update:
-**Mail-GO v1.2 is available.**
-Mail-Go v1.2 for RC24 is a Disconnect24 update that introduces new bug fixes and patches potential vulnerabilities.
-Some notable changes include:
+Some changes to where the docker-compose.yml and config files were made. 
+From now on, the config.json file should be located in ./docker/config/config.json and the docker-compose file in ./docker/docker-compose.yml. 
 
-* Switching build image from Alpine to Debian.
-* Using HTML Pages rather than template files.
-* Some additional optimisations to make it easier to get your own Mail-Go server running in little to no time.
+**This applies to all future versions of Mail-GO unless stated otherwise.**
